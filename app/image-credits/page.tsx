@@ -7,6 +7,8 @@ export const metadata = createMetadata({
   title: "Image Credits | Persecution Expert",
   description: "Sources, authors and licences for the photographs used on this website.",
   path: "/image-credits",
+  // Kept out of search like privacy and terms (it was indexable but missing from the sitemap).
+  noindex: true,
 });
 
 export default function ImageCreditsPage() {

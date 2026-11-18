@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { fitDescription, fitTitle } from "./fit";
 import { SITE_URL } from "./constants";
 import { isProductionSite } from "./seo/is-production";
 import { normalizeSeoDescription, normalizeSeoTitle } from "./seo/meta-limits";
@@ -27,8 +28,9 @@ export function createMetadata({
 }): Metadata {
   const url = `${SITE_URL}${path}`;
   const blockIndexing = noindex || !isProductionSite();
-  const seoTitle = normalizeSeoTitle(title);
-  const seoDescription = normalizeSeoDescription(description);
+  // fitTitle adds the brand to titles under 30 characters, e.g. "Privacy Policy | Persecution Expert".
+  const seoTitle = fitTitle(normalizeSeoTitle(title));
+  const seoDescription = fitDescription(normalizeSeoDescription(description));
   return {
     title: { absolute: seoTitle },
     description: seoDescription,

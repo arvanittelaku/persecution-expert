@@ -5,7 +5,7 @@ import { FAQSection } from "@/components/ui/FAQSection";
 import { PageJsonLd } from "@/components/seo/PageJsonLd";
 import { createMetadata } from "@/lib/metadata";
 import { articleSchema } from "@/lib/schema";
-import { getGuide } from "@/data/guides";
+import { getGuide, guides } from "@/data/guides";
 import { photoFor } from "@/lib/page-photos";
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
@@ -40,6 +40,23 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
           </p>
         ))}
         <FAQSection faqs={guide.faqs} />
+        {/* Links between guides (each was previously linked only from /guides). */}
+        <nav aria-labelledby="other-guides" className="mt-10">
+          <h2 id="other-guides" className="text-lg font-semibold">
+            Other guides
+          </h2>
+          <ul className="mt-3 space-y-2">
+            {guides
+              .filter((g) => g.slug !== slug)
+              .map((g) => (
+                <li key={g.slug}>
+                  <Link href={`/guides/${g.slug}`} className="font-semibold text-ember hover:text-ember-deep">
+                    {g.title}
+                  </Link>
+                </li>
+              ))}
+          </ul>
+        </nav>
         <Link
           href="/contact"
           className="mt-8 inline-flex min-h-[44px] items-center rounded-[4px] bg-[#5f1b27] px-6 py-3 font-semibold text-white hover:bg-[#46131d]"

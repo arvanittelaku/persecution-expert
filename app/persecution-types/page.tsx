@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { PageShell } from "@/components/layout/PageShell";
+import { PageJsonLd } from "@/components/seo/PageJsonLd";
 import { CardGrid } from "@/components/ui/CardGrid";
 import { createMetadata } from "@/lib/metadata";
 import { persecutionTypes } from "@/data/persecution-types";
@@ -25,6 +26,8 @@ export default function PersecutionTypesPage() {
       subtitle="Thematic persecution analysis covering all Refugee Convention grounds and legal frameworks applicable across all countries."
       breadcrumbs={crumbs}
     >
+      {/* Organization + breadcrumb structured data (this hub page previously had none). */}
+      <PageJsonLd breadcrumbs={crumbs} />
       <p className="mb-8 text-[#4a4246] leading-relaxed">
         Persecution experts provide the overarching legal and analytical framework for asylum claims. Unlike country-specific
         experts who focus on conditions in a single jurisdiction, persecution type analysis applies persecution methodology
