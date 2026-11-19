@@ -197,7 +197,9 @@ export const caseTypes: CaseType[] = [
   {
     slug: "religious-persecution-claims",
     title: "Religious Persecution Claims",
-    metaTitle: "Religious Persecution Expert Witness UK | Asylum Tribunal Evidence",
+    // Previously "Religious Persecution Expert Witness UK | Asylum Tribunal Evidence" (66 characters); shortened, it
+    // matched the religious-persecution page title exactly.
+    metaTitle: "Religious Persecution Asylum Claims | Expert Evidence",
     metaDescription:
       "Religious persecution expert reports for UK asylum claims. Conversion, apostasy, blasphemy, minority religions, and Article 9 Qualification Directive analysis.",
     h1: "Religious Persecution Claims: Expert Witness Reports",

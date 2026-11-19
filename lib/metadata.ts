@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { fitDescription, fitTitle } from "./fit";
 import { SITE_URL } from "./constants";
 import { isProductionSite } from "./seo/is-production";
-import { normalizeSeoDescription, normalizeSeoTitle } from "./seo/meta-limits";
+import { normalizeSeoDescription } from "./seo/meta-limits";
 
 const OG_IMAGE_ALT = "Persecution Expert, persecution expert witness UK";
 
@@ -28,8 +28,10 @@ export function createMetadata({
 }): Metadata {
   const url = `${SITE_URL}${path}`;
   const blockIndexing = noindex || !isProductionSite();
-  // fitTitle adds the brand to titles under 30 characters, e.g. "Privacy Policy | Persecution Expert".
-  const seoTitle = fitTitle(normalizeSeoTitle(title));
+  // fitTitle shortens long titles at a natural break (a trailing "| …" segment or list item) and adds the
+  // brand to titles under 30 characters. Previously normalizeSeoTitle cut at 59 characters and added "…":
+  // const seoTitle = normalizeSeoTitle(title);
+  const seoTitle = fitTitle(title);
   const seoDescription = fitDescription(normalizeSeoDescription(description));
   return {
     title: { absolute: seoTitle },

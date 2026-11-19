@@ -42,7 +42,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
         <FAQSection faqs={guide.faqs} />
         {/* Links between guides (each was previously linked only from /guides). */}
         <nav aria-labelledby="other-guides" className="mt-10">
-          <h2 id="other-guides" className="text-lg font-semibold">
+          <h2 id="other-guides" className="font-display text-2xl font-semibold text-ink sm:text-3xl">
             Other guides
           </h2>
           <ul className="mt-3 space-y-2">

@@ -1,4 +1,5 @@
 ﻿---
+seoTitle: "When a Persecution Expert Adds Value Beyond COI"
 title: "When a Persecution Expert Can Add Value Beyond General Country Information"
 description: "When general country of origin information may not address an asylum case fully, and how a persecution expert can provide focused, profile-specific analysis."
 date: "2026-09-25"

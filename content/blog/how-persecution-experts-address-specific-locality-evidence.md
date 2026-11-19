@@ -1,4 +1,5 @@
 ---
+seoTitle: "Expert Evidence on a Specific Region or Locality"
 title: "How Persecution Experts Can Address Country Evidence Relating to a Specific Region or Locality"
 description: "How a persecution expert can address country evidence about a specific region or locality in an asylum claim, and the limits of regional analysis."
 date: "2026-10-13"
